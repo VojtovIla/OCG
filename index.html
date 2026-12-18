@@ -3,101 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Илья Войтов — фотограф-пейзажист из Санкт-Петербурга. Горы, леса, вода, город на рассвете.">
-  <title>Илья Войтов — фотограф-пейзажист | Санкт-Петербург</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
+  <meta name="description" content="Илья Войтов — городской фотограф. Марий Эл → Санкт-Петербург. Дворы, панельки, архитектура, ритм города.">
+  <title>Илья Войтов — городской фотограф | СПб</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1c1e'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%238a9a9c'>В</text></svg>">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Georgia', 'Times New Roman', serif;
-      line-height: 1.6;
-      color: #1c1917;
-      background: #faf8f5;
+      line-height: 1.65;
+      color: #c7ccce;
+      background: #141618;
     }
     :root {
-      --accent: #b45309;
-      --dark: #1c1917;
-      --muted: #78716c;
-      --line: #e7e5e4;
+      --bg: #141618;
+      --panel: #1c1f22;
+      --panel-2: #22262a;
+      --ink: #c7ccce;
+      --muted: #7d868a;
+      --line: #2c3135;
+      --accent: #8a9a9c;      /* пыльный серо-зелёный */
+      --accent-dim: #5f6b6d;
     }
-    .container { max-width: 1150px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
     section { padding: 90px 0; }
     h1, h2, h3 { line-height: 1.15; font-weight: 400; }
-    h2 { font-size: 2.2rem; margin-bottom: 12px; text-align: center; letter-spacing: .5px; }
-    .subtitle { text-align: center; color: var(--muted); margin-bottom: 48px; font-style: italic; }
+    h2 { font-size: 2.1rem; margin-bottom: 10px; text-align: center; letter-spacing: .5px; color: #dfe4e6; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 46px; font-style: italic; }
     a { color: var(--accent); text-decoration: none; }
 
+    /* ===== ХЕДЕР ===== */
     header {
       position: fixed; top: 0; width: 100%; z-index: 100;
-      background: rgba(28, 25, 23, 0.92);
+      background: rgba(20, 22, 24, 0.92);
       backdrop-filter: blur(8px);
       padding: 16px 0;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid var(--line);
     }
     .nav-wrap { display: flex; justify-content: space-between; align-items: center; }
-    .logo { color: #fff; font-size: 1.15rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 400; }
-    .logo span { color: #f59e0b; }
-    nav ul { list-style: none; display: flex; gap: 28px; }
+    .logo { color: #dfe4e6; font-size: 1.05rem; letter-spacing: 2.5px; text-transform: uppercase; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 26px; }
     nav a {
-      color: #e7e5e4; font-family: 'Segoe UI', Arial, sans-serif;
-      font-size: .92rem; letter-spacing: .5px; transition: color .2s;
+      color: #a9b1b4; font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: .9rem; letter-spacing: .4px; transition: color .2s;
     }
-    nav a:hover { color: #f59e0b; }
-    .burger { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
+    nav a:hover { color: var(--accent); }
+    .burger { display: none; background: none; border: none; color: #c7ccce; font-size: 1.8rem; cursor: pointer; }
 
+    /* ===== HERO ===== */
     #hero {
       padding-top: 170px; padding-bottom: 110px;
-      background: var(--dark); color: #fff; text-align: center; position: relative;
+      background: #141618;
+      color: #dfe4e6;
+      position: relative;
+      overflow: hidden;
     }
-    #hero::after {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 30%, rgba(245,158,11,.12), transparent 60%);
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(20,22,24,0) 0%, rgba(20,22,24,.85) 100%),
+        radial-gradient(circle at 20% 20%, rgba(138,154,156,.10), transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(95,107,109,.12), transparent 50%);
       pointer-events: none;
     }
-    #hero .container { position: relative; z-index: 1; }
-    #hero h1 { font-size: 3.2rem; margin-bottom: 18px; letter-spacing: 1px; }
-    #hero h1 em { font-style: italic; color: #f59e0b; }
-    #hero p { font-size: 1.15rem; max-width: 620px; margin: 0 auto 32px; opacity: .85; }
+    #hero .container { position: relative; z-index: 1; text-align: center; }
+    #hero .eyebrow {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: .78rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 22px;
+    }
+    #hero h1 { font-size: 3rem; margin-bottom: 18px; letter-spacing: 1px; }
+    #hero h1 em { font-style: italic; color: var(--accent); }
+    #hero p { font-size: 1.1rem; max-width: 640px; margin: 0 auto 32px; color: #a9b1b4; }
     .btn {
-      display: inline-block; padding: 14px 34px;
-      background: #f59e0b; color: #1c1917; border-radius: 2px;
+      display: inline-block; padding: 13px 32px;
+      background: transparent; color: #dfe4e6;
+      border: 1px solid var(--accent-dim);
+      border-radius: 2px;
       font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600;
-      letter-spacing: .5px; transition: background .2s, transform .2s;
+      letter-spacing: 1px; text-transform: uppercase; font-size: .82rem;
+      transition: background .25s, color .25s, border-color .25s;
     }
-    .btn:hover { background: #fbbf24; transform: translateY(-2px); }
+    .btn:hover { background: var(--accent); color: #141618; border-color: var(--accent); }
 
-    #about { background: #fff; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 50px; align-items: center; }
+    /* ===== ОБО МНЕ ===== */
+    #about { background: #17191c; border-top: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
     .about-photo {
-      width: 100%; border-radius: 4px; aspect-ratio: 4/5;
-      object-fit: cover; box-shadow: 0 20px 50px rgba(0,0,0,.15);
+      width: 100%; border-radius: 3px; aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: grayscale(.25) contrast(1.05) brightness(.92);
+      border: 1px solid var(--line);
     }
-    .about-text p { color: #44403c; margin-bottom: 16px; }
-    .about-stats { display: flex; gap: 40px; margin-top: 28px; flex-wrap: wrap; }
-    .stat-number { font-size: 2rem; color: var(--accent); display: block; line-height: 1; }
+    .about-text p { color: #a9b1b4; margin-bottom: 16px; }
+    .about-stats { display: flex; gap: 36px; margin-top: 28px; flex-wrap: wrap; }
+    .stat-number { font-size: 1.9rem; color: var(--accent); display: block; line-height: 1; }
     .stat-label {
-      font-family: 'Segoe UI', Arial, sans-serif; font-size: .85rem;
-      color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+      font-family: 'Segoe UI', Arial, sans-serif; font-size: .78rem;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px;
     }
 
-    #portfolio { background: #faf8f5; }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    /* ===== ПОРТФОЛИО ===== */
+    #portfolio { background: #141618; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .gallery figure {
-      position: relative; overflow: hidden; border-radius: 4px;
-      background: #e7e5e4; cursor: pointer;
+      position: relative; overflow: hidden; border-radius: 3px;
+      background: var(--panel); cursor: pointer;
+      border: 1px solid var(--line);
     }
     .gallery img {
-      width: 100%; height: 340px; object-fit: cover;
-      display: block; transition: transform .5s ease;
+      width: 100%; height: 330px; object-fit: cover;
+      display: block;
+      filter: grayscale(.2) contrast(1.06) brightness(.9);
+      transition: transform .6s ease, filter .4s ease;
     }
-    .gallery figure:hover img { transform: scale(1.06); }
+    .gallery figure:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0) contrast(1.05) brightness(.98);
+    }
     .gallery figcaption {
       position: absolute; left: 0; right: 0; bottom: 0;
-      padding: 40px 16px 14px;
-      background: linear-gradient(to top, rgba(0,0,0,.75), transparent);
-      color: #fff; font-family: 'Segoe UI', Arial, sans-serif;
-      font-size: .9rem; letter-spacing: .5px;
+      padding: 42px 16px 14px;
+      background: linear-gradient(to top, rgba(10,11,12,.9), transparent);
+      color: #dfe4e6;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: .86rem; letter-spacing: .4px;
       opacity: 0; transform: translateY(10px);
       transition: opacity .3s, transform .3s;
     }
@@ -106,51 +138,63 @@
       .gallery figcaption { opacity: 1; transform: none; }
     }
 
-    #contacts { background: #fff; }
+    /* ===== КОНТАКТЫ ===== */
+    #contacts { background: #17191c; border-top: 1px solid var(--line); }
     form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     label {
       font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600;
-      font-size: .88rem; letter-spacing: .5px; text-transform: uppercase; color: #57534e;
+      font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; color: #8f979a;
     }
     input, textarea {
-      width: 100%; padding: 13px 15px; border: 1px solid var(--line);
-      border-radius: 3px; font-family: 'Segoe UI', Arial, sans-serif;
-      font-size: 1rem; background: #fafaf9; transition: border-color .2s;
+      width: 100%; padding: 13px 15px;
+      border: 1px solid var(--line); border-radius: 2px;
+      font-family: 'Segoe UI', Arial, sans-serif; font-size: .98rem;
+      background: #141618; color: #dfe4e6;
+      transition: border-color .2s, background .2s;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+    input::placeholder, textarea::placeholder { color: #5b6366; }
+    input:focus, textarea:focus {
+      outline: none; border-color: var(--accent-dim);
+      background: #1a1d20;
+    }
     textarea { resize: vertical; min-height: 130px; }
     button[type="submit"] {
-      padding: 15px; background: var(--dark); color: #fff;
-      border: none; border-radius: 3px; cursor: pointer;
-      font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600;
-      font-size: 1rem; letter-spacing: 1px; text-transform: uppercase;
+      padding: 15px; background: var(--accent); color: #141618;
+      border: none; border-radius: 2px; cursor: pointer;
+      font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700;
+      font-size: .88rem; letter-spacing: 1.2px; text-transform: uppercase;
       transition: background .2s;
     }
-    button[type="submit"]:hover { background: var(--accent); }
-    .error { color: #dc2626; font-size: .82rem; font-family: 'Segoe UI', Arial, sans-serif; display: none; }
+    button[type="submit"]:hover { background: #a3b3b5; }
+    .error {
+      color: #c96b6b; font-size: .82rem;
+      font-family: 'Segoe UI', Arial, sans-serif; display: none;
+    }
     .error.show { display: block; }
     .success {
-      display: none; text-align: center; color: #15803d;
+      display: none; text-align: center; color: #8fb89a;
       font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600; margin-top: 12px;
     }
     .success.show { display: block; }
 
-    footer { background: var(--dark); color: #a8a29e; padding: 50px 24px 40px; text-align: center; }
+    /* ===== ФУТЕР ===== */
+    footer { background: #101214; color: #6f787c; padding: 50px 24px 40px; text-align: center; border-top: 1px solid var(--line); }
     footer .contacts {
       display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
       margin-bottom: 26px; font-family: 'Segoe UI', Arial, sans-serif;
     }
-    footer .contacts a { color: #fbbf24; font-size: 1.05rem; }
+    footer .contacts a { color: var(--accent); font-size: 1rem; }
     footer .contacts a:hover { text-decoration: underline; }
-    .socials { display: flex; justify-content: center; gap: 18px; margin-bottom: 28px; }
+    .socials { display: flex; justify-content: center; gap: 16px; margin-bottom: 28px; }
     .socials a {
-      display: inline-flex; width: 46px; height: 46px; border-radius: 50%;
-      background: #292524; align-items: center; justify-content: center;
+      display: inline-flex; width: 44px; height: 44px; border-radius: 50%;
+      background: #1c1f22; align-items: center; justify-content: center;
       transition: background .25s, transform .25s;
-    } 
-    .socials a:hover { background: var(--accent); transform: translateY(-3px); }
-    .socials svg { width: 22px; height: 22px; fill: #d6d3d1; }
-    footer p { font-family: 'Segoe UI', Arial, sans-serif; font-size: .88rem; }
+      border: 1px solid var(--line);
+    }
+    .socials a:hover { background: var(--accent-dim); transform: translateY(-3px); }
+    .socials svg { width: 20px; height: 20px; fill: #a9b1b4; }
+    footer p { font-family: 'Segoe UI', Arial, sans-serif; font-size: .84rem; }
 
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -161,19 +205,20 @@
       .burger { display: block; }
       nav ul {
         position: absolute; top: 100%; left: 0; width: 100%;
-        background: var(--dark); flex-direction: column; gap: 0;
+        background: #141618; flex-direction: column; gap: 0;
         max-height: 0; overflow: hidden; transition: max-height .35s ease;
+        border-bottom: 1px solid var(--line);
       }
       nav ul.open { max-height: 320px; }
-      nav li { border-top: 1px solid rgba(255,255,255,.08); }
+      nav li { border-top: 1px solid var(--line); }
       nav a { display: block; padding: 15px 24px; }
-      #hero h1 { font-size: 2.1rem; }
-      h2 { font-size: 1.7rem; }
+      #hero h1 { font-size: 2rem; }
+      h2 { font-size: 1.65rem; }
       section { padding: 60px 0; }
     }
     @media (max-width: 520px) {
       .gallery { grid-template-columns: 1fr; }
-      .gallery img { height: 300px; }
+      .gallery img { height: 290px; }
     }
   </style>
 </head>
@@ -196,25 +241,27 @@
 
   <section id="hero">
     <div class="container">
-      <h1>Ищу <em>тишину</em><br>в пейзаже</h1>
-      <p>Илья Войтов — фотограф-пейзажист из Санкт-Петербурга. Снимаю горы, леса, воду и город на рассвете. Люблю долгие походы за кадром и честный свет без обработки.</p>
-      <a href="#contacts" class="btn">Заказать съёмку</a>
+      <div class="eyebrow">Марий Эл → Санкт-Петербург</div>
+      <h1>Город, в котором<br><em>не хочется улыбаться</em></h1>
+      <p>Илья Войтов — городской фотограф. Снимаю дворы, панельки, переходы, вывески и людей, которые идут мимо. Без глянца и без фильтров «для сторис».</p>
+      <a href="#contacts" class="btn">Написать мне</a>
     </div>
   </section>
 
   <section id="about">
     <div class="container">
       <h2>Обо мне</h2>
-      <p class="subtitle">Как я работаю и что для меня важно</p>
+      <p class="subtitle">Кто я и почему снимаю именно это</p>
       <div class="about-grid">
-        <img src="images/portrait.jpg" alt="Пейзаж из личного архива Ильи Войтова" class="about-photo">
+        <!-- Замените images/portrait.jpg на свой вертикальный кадр (4:5) -->
+        <img src="images/portrait.jpg" alt="Городской кадр из личного архива Ильи Войтова" class="about-photo">
         <div class="about-text">
-          <p>Меня зовут Илья Войтов. Пейзажной фотографией занимаюсь с 2016 года — начинал с плёночной камеры в походах по Карелии, потом перешёл на цифру. Живу в Санкт-Петербурге, отсюда удобно добираться и до Финского залива, и до Ладоги, и до гор Кавказа.</p>
-          <p>Снимаю горы, леса, озёра и городские пейзажи на рассвете и закате. Работаю в сдержанной естественной цветокоррекции, без «пережаренного» HDR. Каждый кадр — это несколько часов ожидания и один правильный момент.</p>
+          <p>Меня зовут Илья Войтов. Я родом из Марий Эл, а в этом году переехал в Санкт-Петербург. Фотографирую город — не открыточные виды, а то, что обычно проходит мимо: панельные дворы, серые фасады, переходы, вывески, одинокие фигуры на остановках.</p>
+          <p>Мне интересна среда, в которой мы живём каждый день. Я не ставлю людей в позы и не жду «красивого света» — снимаю то, что есть: облачность, бетон, ветер, лужи. В этом есть своя честность, и мне она ближе глянца.</p>
           <div class="about-stats">
-            <div><span class="stat-number">8</span><span class="stat-label">лет опыта</span></div>
-            <div><span class="stat-number">300+</span><span class="stat-label">съёмок</span></div>
-            <div><span class="stat-number">12</span><span class="stat-label">публикаций</span></div>
+            <div><span class="stat-number">2</span><span class="stat-label">года с камерой</span></div>
+            <div><span class="stat-number">1</span><span class="stat-label">переезд</span></div>
+            <div><span class="stat-number">∞</span><span class="stat-label">дворов в кадре</span></div>
           </div>
         </div>
       </div>
@@ -224,27 +271,27 @@
   <section id="portfolio">
     <div class="container">
       <h2>Портфолио</h2>
-      <p class="subtitle">Избранные кадры разных лет</p>
+      <p class="subtitle">Городские кадры: Марий Эл и Петербург</p>
       <div class="gallery">
         <figure>
-          <img src="images/photo1.jpg" alt="Горный пейзаж на Кавказе" loading="lazy">
-          <figcaption>Горы • Кавказ</figcaption>
+          <img src="images/photo1.jpg" alt="Панельный двор зимой" loading="lazy">
+          <figcaption>Двор • панельки</figcaption>
         </figure>
         <figure>
-          <img src="images/photo2.jpg" alt="Лесной пейзаж в Карелии" loading="lazy">
-          <figcaption>Лес • Карелия</figcaption>
+          <img src="images/photo2.jpg" alt="Вид на город с высоты" loading="lazy">
+          <figcaption>Вид сверху</figcaption>
         </figure>
         <figure>
-          <img src="images/photo3.jpg" alt="Озеро в Ленинградской области" loading="lazy">
-          <figcaption>Озеро • Ленобласть</figcaption>
+          <img src="images/photo3.jpg" alt="Улица в пасмурный день" loading="lazy">
+          <figcaption>Улица • облачность</figcaption>
         </figure>
         <figure>
-          <img src="images/photo4.jpg" alt="Городской пейзаж Санкт-Петербурга на рассвете" loading="lazy">
-          <figcaption>Петербург • рассвет</figcaption>
+          <img src="images/photo4.jpg" alt="Петербургский фасад" loading="lazy">
+          <figcaption>Фасад • СПб</figcaption>
         </figure>
         <figure>
-          <img src="images/photo5.jpg" alt="Морской закат на Финском заливе" loading="lazy">
-          <figcaption>Финский залив • закат</figcaption>
+          <img src="images/photo5.jpg" alt="Остановка и одинокая фигура" loading="lazy">
+          <figcaption>Остановка</figcaption>
         </figure>
       </div>
     </div>
@@ -252,8 +299,8 @@
 
   <section id="contacts">
     <div class="container">
-      <h2>Связаться со мной</h2>
-      <p class="subtitle">Опишите задачу — отвечу в течение дня</p>
+      <h2>Связаться</h2>
+      <p class="subtitle">Пишите — отвечу в течение дня</p>
       <form id="contact-form" novalidate>
         <div>
           <label for="name">Имя</label>
@@ -266,9 +313,9 @@
         </div>
         <div>
           <label for="message">Сообщение</label>
-          <textarea id="message" name="message" placeholder="Идея съёмки, локация, даты..." required></textarea>
+          <textarea id="message" name="message" placeholder="Идея, локация, даты..." required></textarea>
         </div>
-        <button type="submit">Отправить заявку</button>
+        <button type="submit">Отправить</button>
         <p class="success" id="success-msg">Спасибо! Я свяжусь с вами в ближайшее время.</p>
       </form>
     </div>
@@ -316,11 +363,11 @@
 
       if (!hasAt) {
         emailError.classList.add('show');
-        emailInput.style.borderColor = '#dc2626';
+        emailInput.style.borderColor = '#c96b6b';
         return;
       }
       emailError.classList.remove('show');
-      emailInput.style.borderColor = '#e7e5e4';
+      emailInput.style.borderColor = '#2c3135';
 
       successMsg.classList.add('show');
       form.reset();

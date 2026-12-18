@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Илья Войтов — городской фотограф. Марий Эл → Санкт-Петербург. Дворы, панельки, архитектура, ритм города.">
+  <meta name="description" content="Илья Войтов — городской фотограф. Марий Эл → Санкт-Петербург. Серии городских кадров.">
   <title>Илья Войтов — городской фотограф | СПб</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1c1e'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%238a9a9c'>В</text></svg>">
   <style>
@@ -22,7 +22,7 @@
       --ink: #c7ccce;
       --muted: #7d868a;
       --line: #2c3135;
-      --accent: #8a9a9c;      /* пыльный серо-зелёный */
+      --accent: #8a9a9c;
       --accent-dim: #5f6b6d;
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -32,7 +32,6 @@
     .subtitle { text-align: center; color: var(--muted); margin-bottom: 46px; font-style: italic; }
     a { color: var(--accent); text-decoration: none; }
 
-    /* ===== ХЕДЕР ===== */
     header {
       position: fixed; top: 0; width: 100%; z-index: 100;
       background: rgba(20, 22, 24, 0.92);
@@ -51,7 +50,6 @@
     nav a:hover { color: var(--accent); }
     .burger { display: none; background: none; border: none; color: #c7ccce; font-size: 1.8rem; cursor: pointer; }
 
-    /* ===== HERO ===== */
     #hero {
       padding-top: 170px; padding-bottom: 110px;
       background: #141618;
@@ -88,7 +86,6 @@
     }
     .btn:hover { background: var(--accent); color: #141618; border-color: var(--accent); }
 
-    /* ===== ОБО МНЕ ===== */
     #about { background: #17191c; border-top: 1px solid var(--line); }
     .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
     .about-photo {
@@ -105,7 +102,6 @@
       color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px;
     }
 
-    /* ===== ПОРТФОЛИО ===== */
     #portfolio { background: #141618; }
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .gallery figure {
@@ -138,7 +134,6 @@
       .gallery figcaption { opacity: 1; transform: none; }
     }
 
-    /* ===== КОНТАКТЫ ===== */
     #contacts { background: #17191c; border-top: 1px solid var(--line); }
     form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     label {
@@ -177,7 +172,6 @@
     }
     .success.show { display: block; }
 
-    /* ===== ФУТЕР ===== */
     footer { background: #101214; color: #6f787c; padding: 50px 24px 40px; text-align: center; border-top: 1px solid var(--line); }
     footer .contacts {
       display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
@@ -243,7 +237,7 @@
     <div class="container">
       <div class="eyebrow">Марий Эл → Санкт-Петербург</div>
       <h1>Город, в котором<br><em>не хочется улыбаться</em></h1>
-      <p>Илья Войтов — городской фотограф. Снимаю дворы, панельки, переходы, вывески и людей, которые идут мимо. Без глянца и без фильтров «для сторис».</p>
+      <p>Илья Войтов — городской фотограф. Снимаю то, что обычно проходит мимо: дворы, фасады, переходы, вывески и людей на остановках. Без глянца и без фильтров «для сторис».</p>
       <a href="#contacts" class="btn">Написать мне</a>
     </div>
   </section>
@@ -253,8 +247,7 @@
       <h2>Обо мне</h2>
       <p class="subtitle">Кто я и почему снимаю именно это</p>
       <div class="about-grid">
-        <!-- Замените images/portrait.jpg на свой вертикальный кадр (4:5) -->
-        <img src="images/portrait.jpg" alt="Городской кадр из личного архива Ильи Войтова" class="about-photo">
+        <img src="images/portrait.jpg" alt="Кадр из личного архива Ильи Войтова" class="about-photo">
         <div class="about-text">
           <p>Меня зовут Илья Войтов. Я родом из Марий Эл, а в этом году переехал в Санкт-Петербург. Фотографирую город — не открыточные виды, а то, что обычно проходит мимо: панельные дворы, серые фасады, переходы, вывески, одинокие фигуры на остановках.</p>
           <p>Мне интересна среда, в которой мы живём каждый день. Я не ставлю людей в позы и не жду «красивого света» — снимаю то, что есть: облачность, бетон, ветер, лужи. В этом есть своя честность, и мне она ближе глянца.</p>
@@ -271,27 +264,27 @@
   <section id="portfolio">
     <div class="container">
       <h2>Портфолио</h2>
-      <p class="subtitle">Городские кадры: Марий Эл и Петербург</p>
+      <p class="subtitle">Серия городских кадров</p>
       <div class="gallery">
         <figure>
-          <img src="images/photo1.jpg" alt="Панельный двор зимой" loading="lazy">
-          <figcaption>Двор • панельки</figcaption>
+          <img src="images/photo1.jpg" alt="Городской кадр из серии" loading="lazy">
+          <figcaption>Кадр 01</figcaption>
         </figure>
         <figure>
-          <img src="images/photo2.jpg" alt="Вид на город с высоты" loading="lazy">
-          <figcaption>Вид сверху</figcaption>
+          <img src="images/photo2.jpg" alt="Городской кадр из серии" loading="lazy">
+          <figcaption>Кадр 02</figcaption>
         </figure>
         <figure>
-          <img src="images/photo3.jpg" alt="Улица в пасмурный день" loading="lazy">
-          <figcaption>Улица • облачность</figcaption>
+          <img src="images/photo3.jpg" alt="Городской кадр из серии" loading="lazy">
+          <figcaption>Кадр 03</figcaption>
         </figure>
         <figure>
-          <img src="images/photo4.jpg" alt="Петербургский фасад" loading="lazy">
-          <figcaption>Фасад • СПб</figcaption>
+          <img src="images/photo4.jpg" alt="Городской кадр из серии" loading="lazy">
+          <figcaption>Кадр 04</figcaption>
         </figure>
         <figure>
-          <img src="images/photo5.jpg" alt="Остановка и одинокая фигура" loading="lazy">
-          <figcaption>Остановка</figcaption>
+          <img src="images/photo5.jpg" alt="Городской кадр из серии" loading="lazy">
+          <figcaption>Кадр 05</figcaption>
         </figure>
       </div>
     </div>

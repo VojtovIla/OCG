@@ -147,7 +147,7 @@
       display: inline-flex; width: 46px; height: 46px; border-radius: 50%;
       background: #292524; align-items: center; justify-content: center;
       transition: background .25s, transform .25s;
-    }
+    } 
     .socials a:hover { background: var(--accent); transform: translateY(-3px); }
     .socials svg { width: 22px; height: 22px; fill: #d6d3d1; }
     footer p { font-family: 'Segoe UI', Arial, sans-serif; font-size: .88rem; }
